@@ -1,0 +1,11 @@
+# Base image là grounded_sam2:1.0
+FROM grounded_sam2:1.0
+
+# Đặt working directory
+WORKDIR /home/appuser/Grounded-SAM-2
+
+# Copy toàn bộ mã nguồn từ thư mục hiện tại (host) vào image
+COPY . .
+
+
+

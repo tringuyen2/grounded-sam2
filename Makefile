@@ -28,10 +28,18 @@ build-image:
 	docker build --build-arg USE_CUDA=$(USE_CUDA) \
 	--build-arg TORCH_ARCH=$(TORCH_CUDA_ARCH_LIST) \
 	-t grounded_sam2:1.0 .
+# run:
+# 	docker run --gpus all -it --rm --net=host --privileged \
+# 	-v /tmp/.X11-unix:/tmp/.X11-unix \
+# 	-v "${PWD}":/home/appuser/Grounded-SAM-2 \
+# 	-e DISPLAY=$DISPLAY \
+# 	--name=gsa \
+# 	--ipc=host -it grounded_sam2:1.0
+
+
 run:
-	docker run --gpus all -it --rm --net=host --privileged \
+	docker run -it --rm --net=host --privileged \
 	-v /tmp/.X11-unix:/tmp/.X11-unix \
-	-v "${PWD}":/home/appuser/Grounded-SAM-2 \
 	-e DISPLAY=$DISPLAY \
 	--name=gsa \
 	--ipc=host -it grounded_sam2:1.0
